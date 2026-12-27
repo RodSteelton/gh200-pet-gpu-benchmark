@@ -1,0 +1,368 @@
+{
+ "img_rows": [
+  {
+   "image": "Grace CPU",
+   "reference": "x86 CPU (A100 node)",
+   "max_abs_over_max": 2.0224072367102444e-07,
+   "rms_over_mean": 1.3344150375300784e-06
+  },
+  {
+   "image": "GH200",
+   "reference": "x86 CPU (A100 node)",
+   "max_abs_over_max": 1.5127606130592628e-05,
+   "rms_over_mean": 1.5477105643123326e-05
+  },
+  {
+   "image": "A100-80GB",
+   "reference": "x86 CPU (A100 node)",
+   "max_abs_over_max": 1.5127606130592628e-05,
+   "rms_over_mean": 1.5478515599082065e-05
+  },
+  {
+   "image": "x86 CPU (B200 node)",
+   "reference": "x86 CPU (A100 node)",
+   "max_abs_over_max": 0.0,
+   "rms_over_mean": 0.0
+  },
+  {
+   "image": "B200",
+   "reference": "x86 CPU (A100 node)",
+   "max_abs_over_max": 1.514378538848631e-05,
+   "rms_over_mean": 1.5484201846305274e-05
+  }
+ ],
+ "img_meta": {
+  "neo": {
+   "n_emitted": 2338414321,
+   "gpu": "NVIDIA GH200 144G HBM3e",
+   "cpu_model": "0xd4f",
+   "threads": 72,
+   "lv": {
+    "Grace CPU": {
+     "myo_recovery": 0.9432122521102428,
+     "segment_cv_pct": 3.8075045879470126,
+     "ant_inf_over_sep_lat": 0.9710278121726501
+    },
+    "GH200": {
+     "myo_recovery": 0.9432121850550175,
+     "segment_cv_pct": 3.807508729571915,
+     "ant_inf_over_sep_lat": 0.9710280470642082
+    }
+   },
+   "agreement": {
+    "max_abs_over_max": 1.5127608088620408e-05,
+    "rmse_over_mean": 1.549879987117999e-05,
+    "speedup_cpu_over_gpu": 8.025917174391807,
+    "lors_with_different_sample_count": 0
+   },
+   "t_cpu": 18.300306261051446,
+   "t_gpu": 2.2801513974554837
+  },
+  "a100": {
+   "n_emitted": 2338414321,
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "cpu_model": "AMD EPYC 7742 64-Core Processor",
+   "threads": 16,
+   "lv": {
+    "x86 CPU (A100 node)": {
+     "myo_recovery": 0.943212229758501,
+     "segment_cv_pct": 3.807505690918208,
+     "ant_inf_over_sep_lat": 0.9710277957744722
+    },
+    "A100-80GB": {
+     "myo_recovery": 0.9432121813297272,
+     "segment_cv_pct": 3.8075088974412514,
+     "ant_inf_over_sep_lat": 0.9710279987930995
+    }
+   },
+   "agreement": {
+    "max_abs_over_max": 1.5127606130592628e-05,
+    "rmse_over_mean": 1.547851559908207e-05,
+    "speedup_cpu_over_gpu": 9.138372296536796,
+    "lors_with_different_sample_count": 0
+   },
+   "t_cpu": 19.156399256986333,
+   "t_gpu": 2.096259447018383
+  },
+  "b200": {
+   "n_emitted": 2338414321,
+   "gpu": "NVIDIA B200",
+   "cpu_model": "INTEL(R) XEON(R) PLATINUM 8580",
+   "threads": 16,
+   "lv": {
+    "x86 CPU (B200 node)": {
+     "myo_recovery": 0.943212229758501,
+     "segment_cv_pct": 3.807505690918208,
+     "ant_inf_over_sep_lat": 0.9710277957744722
+    },
+    "B200": {
+     "myo_recovery": 0.9432121962308884,
+     "segment_cv_pct": 3.807510251438394,
+     "ant_inf_over_sep_lat": 0.9710280784754297
+    }
+   },
+   "agreement": {
+    "max_abs_over_max": 1.514378538848631e-05,
+    "rmse_over_mean": 1.548420184630528e-05,
+    "speedup_cpu_over_gpu": 8.039941244738971,
+    "lors_with_different_sample_count": 0
+   },
+   "t_cpu": 11.18550023296848,
+   "t_gpu": 1.3912415392696857
+  }
+ },
+ "lv": {
+  "Grace CPU": {
+   "myo_recovery": 0.9432122521102428,
+   "segment_cv_pct": 3.8075045879470126,
+   "ant_inf_over_sep_lat": 0.9710278121726501
+  },
+  "GH200": {
+   "myo_recovery": 0.9432121850550175,
+   "segment_cv_pct": 3.807508729571915,
+   "ant_inf_over_sep_lat": 0.9710280470642082
+  },
+  "x86 CPU (A100 node)": {
+   "myo_recovery": 0.943212229758501,
+   "segment_cv_pct": 3.807505690918208,
+   "ant_inf_over_sep_lat": 0.9710277957744722
+  },
+  "A100-80GB": {
+   "myo_recovery": 0.9432121813297272,
+   "segment_cv_pct": 3.8075088974412514,
+   "ant_inf_over_sep_lat": 0.9710279987930995
+  },
+  "x86 CPU (B200 node)": {
+   "myo_recovery": 0.943212229758501,
+   "segment_cv_pct": 3.807505690918208,
+   "ant_inf_over_sep_lat": 0.9710277957744722
+  },
+  "B200": {
+   "myo_recovery": 0.9432121962308884,
+   "segment_cv_pct": 3.807510251438394,
+   "ant_inf_over_sep_lat": 0.9710280784754297
+  }
+ },
+ "IMG_MAX_NUM": 1.514378538848631e-05,
+ "IMG_RMS_NUM": 1.5484201846305274e-05,
+ "IMG_B200_NUM": 1.514378538848631e-05,
+ "n_emitted": [
+  2338414321
+ ],
+ "slice": {
+  "z": 40,
+  "y": 105,
+  "x": 96
+ },
+ "diff_scale": 1.514378538848631e-05,
+ "diff_display_limit": 2e-07,
+ "diff_crop_scale": 1.5087157985858423e-06,
+ "run_img": true,
+ "drop1_control": [
+  {
+   "scan": [
+    "R280_slot",
+    "rest",
+    0
+   ],
+   "trues_equal": true,
+   "d_normal": 1.9367967230010663e-09,
+   "d_defect": 4.116226248740418e-09,
+   "dropped": 0
+  },
+  {
+   "scan": [
+    "R280_slot",
+    "stress",
+    0
+   ],
+   "trues_equal": true,
+   "d_normal": 1.1093456375732558e-08,
+   "d_defect": 3.8171239058470974e-08,
+   "dropped": 0
+  }
+ ],
+ "drop1_control_pass": true,
+ "drop1": [
+  {
+   "state": "rest",
+   "quantity": "normal",
+   "n": 10,
+   "trues_removed": [
+    1
+   ],
+   "mean_diff": -6.408575892180579e-09,
+   "sd_diff": 9.968822518706737e-07,
+   "max_abs_diff": 1.7567841541499263e-06,
+   "sd_ratio_to_gh200_sd": 0.0001607626892432604,
+   "b200_sd_diff": 0.003028840456,
+   "b200_max_abs": 0.007113739736,
+   "sd_over_b200_sd": 0.0003291299975526587
+  },
+  {
+   "state": "rest",
+   "quantity": "defect",
+   "n": 10,
+   "trues_removed": [
+    1
+   ],
+   "mean_diff": 5.764500731197941e-08,
+   "sd_diff": 1.0682050848343114e-06,
+   "max_abs_diff": 1.744150577076553e-06,
+   "sd_ratio_to_gh200_sd": 6.693298166081903e-05,
+   "b200_sd_diff": 0.008899756271,
+   "b200_max_abs": 0.02245929116,
+   "sd_over_b200_sd": 0.0001200263301945779
+  },
+  {
+   "state": "stress",
+   "quantity": "normal",
+   "n": 10,
+   "trues_removed": [
+    1
+   ],
+   "mean_diff": 0.0010385321714503793,
+   "sd_diff": 0.006188281364387392,
+   "max_abs_diff": 0.017952557944325598,
+   "sd_ratio_to_gh200_sd": 0.28610914331706977,
+   "b200_sd_diff": 0.007574449617,
+   "b200_max_abs": 0.02159052799,
+   "sd_over_b200_sd": 0.8169941946010824
+  },
+  {
+   "state": "stress",
+   "quantity": "defect",
+   "n": 10,
+   "trues_removed": [
+    1
+   ],
+   "mean_diff": 6.51334515570312e-05,
+   "sd_diff": 0.0033743811591113227,
+   "max_abs_diff": 0.008469357900047436,
+   "sd_ratio_to_gh200_sd": 0.09001052017435707,
+   "b200_sd_diff": 0.02998705205,
+   "b200_max_abs": 0.1262807973,
+   "sd_over_b200_sd": 0.11252793884123473
+  }
+ ],
+ "drop1_supported": false,
+ "run_drop1": true,
+ "fs16_check": [
+  {
+   "scan": [
+    "R280_slot",
+    "rest",
+    0
+   ],
+   "trues_equal": true,
+   "d_normal": 1.4665557657167483e-09,
+   "d_defect": 8.026984188447273e-09
+  },
+  {
+   "scan": [
+    "R280_slot",
+    "rest",
+    1
+   ],
+   "trues_equal": true,
+   "d_normal": 3.164118522747117e-09,
+   "d_defect": 2.3817314787066834e-08
+  },
+  {
+   "scan": [
+    "R280_slot",
+    "stress",
+    0
+   ],
+   "trues_equal": true,
+   "d_normal": 2.5505911160905725e-08,
+   "d_defect": 6.85696068813968e-08
+  },
+  {
+   "scan": [
+    "R280_slot",
+    "stress",
+    1
+   ],
+   "trues_equal": true,
+   "d_normal": 2.6464454183638964e-08,
+   "d_defect": 3.657590785799414e-08
+  },
+  {
+   "scan": [
+    "R350_closed",
+    "rest",
+    0
+   ],
+   "trues_equal": true,
+   "d_normal": 5.666592750586119e-09,
+   "d_defect": 1.7363732673914e-10
+  },
+  {
+   "scan": [
+    "R350_closed",
+    "rest",
+    1
+   ],
+   "trues_equal": true,
+   "d_normal": 2.4969251111173207e-09,
+   "d_defect": 1.5270110509391088e-08
+  },
+  {
+   "scan": [
+    "R350_closed",
+    "stress",
+    0
+   ],
+   "trues_equal": true,
+   "d_normal": 6.918914330356074e-09,
+   "d_defect": 3.073969923050868e-08
+  },
+  {
+   "scan": [
+    "R350_closed",
+    "stress",
+    1
+   ],
+   "trues_equal": true,
+   "d_normal": 3.0937794548435704e-09,
+   "d_defect": 1.389982684507629e-08
+  }
+ ],
+ "fs16_pass": true,
+ "fs16": [
+  {
+   "system": "GH200, 72 cores",
+   "n": 8,
+   "simulate": 102.6221428289864,
+   "osem_all_frames": 38.90921110198542,
+   "fit_and_other": 29.498237494495697,
+   "total": 174.5218717904936
+  },
+  {
+   "system": "GH200, 16 cores",
+   "n": 8,
+   "simulate": 103.60746080381796,
+   "osem_all_frames": 39.287743416032754,
+   "fit_and_other": 29.63844690832775,
+   "total": 174.48304272064706
+  },
+  {
+   "system": "A100, 16 cores",
+   "n": 8,
+   "simulate": 177.6852205888572,
+   "osem_all_frames": 55.343686725645966,
+   "fit_and_other": 69.65397618347197,
+   "total": 304.9469746538889
+  },
+  {
+   "system": "B200, 16 cores",
+   "n": 8,
+   "simulate": 87.71941364568193,
+   "osem_all_frames": 25.82261550601106,
+   "fit_and_other": 40.460685951577034,
+   "total": 156.79851847601822
+  }
+ ],
+ "run_fs16": true
+}

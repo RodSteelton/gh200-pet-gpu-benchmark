@@ -79,10 +79,26 @@ def simulate_gpu(recon_dir, config, state, real, mbq, seed, scale):
     return grid, sens, ev, n_tot, t_sim, t_sens
 
 
-def run(recon_dir, out, config, state, real, mbq, ctr, iters, subsets, seed, scale):
+def run(recon_dir, out, config, state, real, mbq, ctr, iters, subsets, seed, scale, drop_first=0, drop_random=0, drop_seed=7):
     t_all = time.perf_counter()
     print(f"[{config} {state} r{real}] GPU {PC.device_name()}", flush=True)
     grid, sens, ev, n_tot, t_sim, t_sens = simulate_gpu(recon_dir, config, state, real, mbq, seed, scale)
+    if drop_first > 0:                                # test of event-order dependence (paper 1, run DROP1)
+        gone = np.argsort(ev["t"], kind="stable")[:drop_first]
+        keep = np.ones(len(ev["t"]), dtype=bool)
+        keep[gone] = False
+        ev = {k: v[keep] for k, v in ev.items()}
+        print(f"  dropped the {drop_first} earliest events, {len(ev['t']):,} trues left", flush=True)
+    drop_info = None
+    if drop_random > 0:                               # paper 1, run DROPK: remove events at random times
+        rd = np.random.default_rng(drop_seed + 1000 * real + 17 * D.STATES.index(state))
+        gone = np.unique(rd.integers(0, len(ev["t"]), size=drop_random))
+        fr = np.searchsorted(D.EDGES, ev["t"][gone], side="right") - 1
+        drop_info = dict(index=[int(i) for i in gone], t=[float(x) for x in ev["t"][gone]], frame=[int(x) for x in fr])
+        keep = np.ones(len(ev["t"]), dtype=bool)
+        keep[gone] = False
+        ev = {k: v[keep] for k, v in ev.items()}
+        print(f"  dropped {len(gone)} random events in frames {drop_info['frame']}, {len(ev['t']):,} trues left", flush=True)
     rng_r = np.random.default_rng(seed + 5000 + 1000 * real + 17 * D.STATES.index(state))
     T["osem"] = 0.0
     t0 = time.perf_counter()
@@ -97,7 +113,8 @@ def run(recon_dir, out, config, state, real, mbq, ctr, iters, subsets, seed, sca
                mbf_defect=float(mbf[D.DEF_SEG]), true_normal=mn, true_defect=md,
                seconds=dict(sensitivity=t_sens, simulate=t_sim, osem_all_frames=T["osem"],
                             recon_fit_total=t_rf, fit_and_other=t_rf - T["osem"], total=t_total),
-               gpu=PC.device_name(), old_reference=OLD[state])
+               gpu=PC.device_name(), old_reference=OLD[state], dropped=int(drop_first), dropped_random=drop_info,
+               mbf_segments=[float(m) for m in mbf], frame_counts=[int(c) for c in counts])
     tag = f"gpu_{config}_{state}_r{real}" + ("" if scale == 1.0 else f"_scale{scale:g}")
     (out / f"{tag}.json").write_text(json.dumps(res, indent=2))
     np.savez_compressed(out / f"{tag}.npz", blood=blood, segs=segs, counts=np.array(counts))
@@ -122,12 +139,15 @@ def main():
     ap.add_argument("--seed", type=int, default=51)
     ap.add_argument("--scale", type=float, default=1.0, help="fraction of the activity (smoke test)")
     ap.add_argument("--outdir", default="dynamic_gpu")
+    ap.add_argument("--drop-first", type=int, default=0, help="remove the N events with the smallest t before reconstruction")
+    ap.add_argument("--drop-random", type=int, default=0, help="remove N events chosen at random before reconstruction")
+    ap.add_argument("--drop-seed", type=int, default=7, help="seed for --drop-random")
     a = ap.parse_args()
     recon_dir = Path(a.recon)
     out = recon_dir / a.outdir
     out.mkdir(exist_ok=True)
     for st in (["rest", "stress"] if a.state == "both" else [a.state]):
-        run(recon_dir, out, a.config, st, a.real, a.mbq, a.ctr, a.iters, a.subsets, a.seed, a.scale)
+        run(recon_dir, out, a.config, st, a.real, a.mbq, a.ctr, a.iters, a.subsets, a.seed, a.scale, a.drop_first, a.drop_random, a.drop_seed)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,14 @@
-"""Tables S5 (run C, 10 geometries) and S6 (run E with the original inputs) for the GH200 methods paper.
+"""Tables S5 (run C, task times of 10 geometries) and S6 (run E with the original inputs, differences from the old
+results) for the GH200 methods paper, version 1.1.0. The count rates of run C and the contrast values of run E are not
+written: the activity model and the motion analysis were revised later (see the companion paper).
+make_tables_S5_S6_v1.0.0.py is the script of release v1.0.0.
+Usage: python make_tables_S5_S6.py [output folder]   (default: ../tables beside this script)
 Inputs: neo_bench/results/runC8c_files_648559.tgz, runEorig_files_648559.tgz, runCDE_641162.out, runEC_648559.out,
 results/exercise_pet_recon (old Rivanna results), rivanna_scratch_backup/logs (old Rivanna logs)."""
-import json, re, glob, os, tarfile, tempfile, csv
+import json, re, glob, os, sys, tarfile, tempfile, csv
 import numpy as np
 A = os.path.expanduser('~/mnt/Claude-analysis'); R = A + '/neo_bench/results'; O = A + '/results/exercise_pet_recon'
-L = A + '/rivanna_scratch_backup/logs'; OUT = A + '/paper_figs'
+L = A + '/rivanna_scratch_backup/logs'; OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tables')
 tmp = tempfile.mkdtemp()
 for f in ('runC8c_files_648559.tgz', 'runEorig_files_648559.tgz'):
     tarfile.open(R + '/' + f).extractall(tmp)
@@ -27,14 +31,14 @@ new = {(r['config'], r['state']): r for r in json.load(open(N + '/recon_C_8c/pan
 ref = {(r['config'], r['state']): r for r in json.load(open(O + '/panels_cr/countrate_8b.json'))}
 mx = max(abs(v - ref[k][f]) / max(abs(ref[k][f]), 1e-30) for k in new for f, v in new[k].items() if isinstance(v, (int, float)))
 rng = lambda v: str(v[0]) if min(v) == max(v) else f'{min(v)} to {max(v)}'
-md = ['Table S5. Count-rate results for run C on the Grace CPU (15O-water, 400 MBq, 240 s, non-TOF NEC, scatter fraction 0.35, block dead time 200 ns). One task per geometry covers rest and stress. Task time is the timer in the code (tables for all activity classes, 30 worker processes); the Rivanna times are from the original logs (32 core tasks).', '',
-      '| Geometry | State | Window (ns) | Trues (M) | Randoms (M) | NEC (M) | NEC / ideal trues | Minimum live fraction | Task time, Grace (s) | Task time, Rivanna (s) |', '|---|---|---|---|---|---|---|---|---|---|']
-rows = [['geometry', 'label', 'state', 'window_ns', 'trues_M', 'randoms_M', 'nec_M', 'nec_over_ideal_trues', 'live_min', 'grace_task_s', 'rivanna_task_s']]
+md = ['Table S5. Task times of the count rate calculation per geometry (run C). One task per geometry covers rest and stress. Task time is the timer in the code (tables for all activity classes, 30 worker processes); the Rivanna times are from the original logs (32 core tasks).', '',
+      '| Geometry | Window (ns) | Task time, Grace (s) | Task time, Rivanna (s) |', '|---|---|---|---|']
+rows = [['geometry', 'label', 'window_ns', 'grace_task_s', 'rivanna_task_s']]
 for c in LABEL:
-    for s in ('rest', 'stress'):
-        r = new[(c, s)]; first = s == 'rest'
-        md.append(f"| {LABEL[c]} | {s} | {r['window_ns']:.2f} | {r['trues_M']:.1f} | {r['randoms_M']:.1f} | {r['nec_M']:.1f} | {r['nec_over_trues_ideal']:.3f} | {r['live_min']:.3f} | {grace[c] if first else ''} | {rng(old[c]) if first else ''} |")
-        rows.append([c, LABEL[c], s, f"{r['window_ns']:.2f}", f"{r['trues_M']:.4f}", f"{r['randoms_M']:.4f}", f"{r['nec_M']:.4f}", f"{r['nec_over_trues_ideal']:.5f}", f"{r['live_min']:.5f}", grace[c], rng(old[c])])
+    r = new[(c, 'rest')]
+    assert f"{r['window_ns']:.2f}" == f"{new[(c, 'stress')]['window_ns']:.2f}"
+    md.append(f"| {LABEL[c]} | {r['window_ns']:.2f} | {grace[c]} | {rng(old[c])} |")
+    rows.append([c, LABEL[c], f"{r['window_ns']:.2f}", grace[c], rng(old[c])])
 open(OUT + '/TableS5_countrate.md', 'w', encoding='utf-8').write('\n'.join(md) + '\n')
 csv.writer(open(OUT + '/TableS5_countrate.csv', 'w', newline='', encoding='utf-8')).writerows(rows)
 ratio = [(grace[c] / max(old[c]), grace[c] / min(old[c])) for c in LABEL]
@@ -46,13 +50,16 @@ VAR = [('none', 'No correction'), ('gated', 'Respiratory gate'), ('mc_data', 'Da
 def load(base, scen):
     j = json.load(open(f'{base}/task_R280_slot_{scen}_r0.json')); rr = j if isinstance(j, list) else j['rows']
     return {r['variant']: r for r in rr}
-md6 = ['Table S6. Run E on the Grace CPU (original events file and sensitivity image) against the old results (56 cm ring, scan 0, 150 ps, true defect contrast 0.20).', '',
-       '| Variant | Raw defect contrast, Grace / old | Calibrated contrast, Grace / old | Recovery, Grace / old | Remote CV (%), Grace / old |', '|---|---|---|---|---|']
+md6 = ['Table S6. Run E on the Grace CPU (original events file and sensitivity image) minus the old results (56 cm ring, scan 0, 150 ps).', '',
+       '| Variant | Raw defect contrast | Calibrated contrast | Recovery | Remote CV (percentage points) |', '|---|---|---|---|---|']
 dmax = {}
+def diff(x):
+    t = f'{x:+.4f}'
+    return '0.0000' if float(t) == 0 else t.replace('-', '\u2212')
 def row(name, a, b):
     for f in ('defect_contrast', 'defect_contrast_pc', 'recovery', 'remote_cv_pct', 'remote_cv_pct_pc', 'false_defect', 'false_defect_pc'):
         dmax[f] = max(dmax.get(f, 0), abs(a[f] - b[f]))
-    md6.append(f"| {name} | {a['defect_contrast']:.3f} / {b['defect_contrast']:.3f} | {a['defect_contrast_pc']:.3f} / {b['defect_contrast_pc']:.3f} | {a['recovery']:.3f} / {b['recovery']:.3f} | {a['remote_cv_pct']:.1f} / {b['remote_cv_pct']:.1f} |")
+    md6.append(f"| {name} | " + " | ".join(diff(a[f] - b[f]) for f in ('defect_contrast', 'defect_contrast_pc', 'recovery', 'remote_cv_pct')) + " |")
 gs, os_ = load(N + '/recon_E_orig/motion9', 'static'), load(O + '/motion9', 'static')
 row('Static, no motion', gs['none'], os_['none'])
 ge, oe = load(N + '/recon_E_orig/motion9', 'exercise'), load(O + '/motion9', 'exercise')

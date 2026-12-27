@@ -1,0 +1,94 @@
+{
+ "IMG_MAX": "1.5e-5",
+ "IMG_B200": "1.5e-5",
+ "N_EMITTED_SENT": "The event file was checked by md5 on every node, and all three runs reported the same 2,338,414,321 emitted decays.",
+ "IMG_SENT": "Over the whole volume, the largest voxel difference from the x86 CPU image was 1.5e-5 of the image maximum for each GPU (root mean square 1.5e-5 of the image mean) and 2.0e-7 for the Grace CPU. The x86 CPUs of the A100 and B200 nodes gave identical images. In the slices of figure 6 the largest difference was 1.5e-6 of the image maximum.",
+ "LV_SENT": "",
+ "DROP1_NUMBERS": "",
+ "DROP1_RESULT": "To test whether a change of a few events can alter later random draws enough to give differences of this size, ten GH200 scans were reconstructed again with the earliest event removed (run DROP1; an unchanged control scan reproduced the original to 4e-8 in MBF). For stress, removing one event changed MBF by an SD of 0.0062 mL/min/g in normal segments and 0.0034 in the defect segment, 0.82 and 0.11 times the SD of the B200 paired differences; for rest the changes were below 1e-6. Removing one event can thus move stress MBF in normal segments as much as the B200 differences do, but does not account for the differences in the defect segment or at rest.",
+ "B200_PARA": "",
+ "FS16_RESULT": "Limiting the GH200 to 16 cores (run FS16, table 3) changed each stage time by at most 1%: fit and other took 29.6 s with 16 cores and 29.5 s with 72 cores over the same 8 scans, so the core count does not explain the slower host-side stage on the Rivanna nodes.",
+ "S34_C": "Total scan time on the GH200 differed by less than 0.1% between 72 and 16 cores, and trues and MBF were the same to 2e-6. With equal core counts, the fit and other stage took 29.6 s on the GH200, 40.5 s on the B200 and 69.7 s on the A100.",
+ "FS16_SENTENCE": "limiting the GH200 to 16 cores (run FS16) changed its scan time by less than 0.1%, so this did not affect the comparison.",
+ "T3_ROWS": [
+  [
+   "System",
+   "CPU cores",
+   "Simulate",
+   "OSEM",
+   "Fit and other",
+   "Total"
+  ],
+  [
+   "GH200",
+   "72",
+   "102.6",
+   "38.9",
+   "29.5",
+   "174.5"
+  ],
+  [
+   "GH200",
+   "16",
+   "103.6",
+   "39.3",
+   "29.6",
+   "174.5"
+  ],
+  [
+   "B200",
+   "16",
+   "87.7",
+   "25.8",
+   "40.5",
+   "156.8"
+  ],
+  [
+   "A100",
+   "16",
+   "177.7",
+   "55.3",
+   "69.7",
+   "304.9"
+  ]
+ ],
+ "CAP6": "Images reconstructed from the same list of 1e7 events (56 cm open ring, 200 ps) on each system (run IMG). A. Transaxial and sagittal slices through the left ventricle, common gray scale. B. Difference from the x86 CPU image, as a fraction of its maximum; the color scale is clipped at \u00b12e-7, the 99th percentile of the absolute differences. The largest difference is 1.5e-6 in these slices and 1.5e-5 in the whole volume.",
+ "ledger": {
+  "I1": {
+   "claim": "IMG largest GPU difference, whole volume",
+   "value": "1.5e-5",
+   "source": "img_agreement.csv",
+   "expect": "1.5e-5"
+  },
+  "I2": {
+   "claim": "IMG Grace CPU difference",
+   "value": "2.0e-7",
+   "source": "img_agreement.csv",
+   "expect": "2.0e-7"
+  },
+  "I3": {
+   "claim": "IMG n_emitted",
+   "value": "2338414321",
+   "source": "run logs",
+   "expect": "2,338,414,321"
+  },
+  "D1": {
+   "claim": "DROP1 stress normal SD",
+   "value": "0.0062",
+   "source": "drop1.csv",
+   "expect": "0.0062"
+  },
+  "D2": {
+   "claim": "DROP1 stress normal SD over B200 SD",
+   "value": "0.82",
+   "source": "drop1.csv",
+   "expect": "0.82"
+  },
+  "S1": {
+   "claim": "FS16 GH200 16-core total",
+   "value": "174.5",
+   "source": "fs16.csv",
+   "expect": "174.5"
+  }
+ }
+}

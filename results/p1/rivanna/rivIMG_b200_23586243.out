@@ -1,0 +1,20 @@
+Sat Nov 28 12:51:06 EST 2026
+udc-ba11-11
+name, memory.total [MiB], driver_version
+NVIDIA B200, 183359 MiB, 595.71.05
+16
+4d00a7cfa79f2513bc521a782eb4722b  /scratch/USER/neo_bench_rivanna/recon_img_b200/events_fastmc_R280_slot_P90_10000000.npz
+def79a9f184b3f079a740b972102bc3d  /scratch/USER/neo_bench_rivanna/recon_img_b200/sens_R280_slot_P90_v3.npy
+1afea833284e57aabdea265f3e78ca11  bench_gpu.py
+8bc84be88ba049263656be77a3f61153  projector_cuda.py
+=== IMG 12:51:07
+[R280_slot P90] grid (80, 186, 186), 10,000,000 events, OSEM 4x10, devices ['cpu', 'gpu'], 16 CPU threads, x86_64
+  CTR     200 cpu: median 11.19 s (min 11.19, max 11.19), 3.6 M event passes/s, warm-up 3.2 s
+/scratch/USER/neo_bench_rivanna/env/lib/python3.11/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: Grid size 8 will likely result in GPU under-utilization due to low occupancy.
+  warn(errors.NumbaPerformanceWarning(msg))
+  CTR     200 gpu: median 1.39 s (min 1.39, max 1.39), 28.8 M event passes/s, warm-up 0.9 s
+  CTR     200 GPU vs CPU: max diff 1.5e-05 of max, RMSE 1.5e-05 of mean, 0 of 10,000,000 LORs sampled with a different count, speedup 8.0x
+wrote /scratch/USER/neo_bench_rivanna/recon_img_b200/bench/bench_B_R280_slot_P90_udc-ba11-11_20261128_125130.json
+n_emitted 2338414321 gpu NVIDIA B200 agreement {'max_abs_over_max': 1.514378538848631e-05, 'rmse_over_mean': 1.548420184630528e-05, 'speedup_cpu_over_gpu': 8.039941244738971, 'lors_with_different_sample_count': 0}
+Sat Nov 28 12:51:31 EST 2026
+ALL DONE

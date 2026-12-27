@@ -1,0 +1,136 @@
+Sat Nov 28 12:28:56 PM EST 2026
+cdc-v11-33-s
+16
+pid 4193514's current affinity list: 8-23
+name, memory.total [MiB], driver_version
+NVIDIA GH200 144G HBM3e, 146831 MiB, 580.167.08
+d1a2bdcc02503b1cfbd2720599e6f846  dynamic_gpu.py
+total 27632
+-rw-r--r--. 1 USER ivy-hip-monte 11070848 Nov 28 12:28 sens_gpu_R280_slot_P90_backrest_carbon.npy
+-rw-r--r--. 1 USER ivy-hip-monte 17223808 Nov 28 12:28 sens_gpu_R350_closed_P90_backrest_carbon.npy
+=== real 0 R280_slot 200 ps 12:28:56
+[R280_slot rest r0] GPU NVIDIA GH200 144G HBM3e
+  sensitivity: cached GPU file, 0.0 s
+  blood_pool        109 mL  5.432e+08 decays
+  myocardium         92 mL  3.103e+08 decays
+  myo_defect          6 mL  1.925e+07 decays
+  soft_tissue     12930 mL  7.101e+09 decays
+  adipose         14202 mL  4.326e+09 decays
+  bone              378 mL  3.392e+08 decays
+  liver            1754 mL  5.587e+09 decays
+  lung             3665 mL  4.622e+09 decays
+  arm              6514 mL  3.578e+09 decays
+  2.643e+10 decays -> 137,107,899 trues in 88.3 s
+  23 frames reconstructed in 39 s
+  MBF normal 1.019 +/- 0.021 (true 1.0), defect 1.010 (true 1.0); old normal 1.014
+  TIMES s: sens 0.0  simulate 88.3  OSEM 29.9  fit+other 22.4  TOTAL 150.6
+[R280_slot stress r0] GPU NVIDIA GH200 144G HBM3e
+  sensitivity: cached GPU file, 0.0 s
+  blood_pool        109 mL  3.026e+08 decays
+  myocardium         92 mL  2.079e+08 decays
+  myo_defect          6 mL  1.161e+07 decays
+  soft_tissue     12930 mL  8.845e+09 decays
+  adipose         14202 mL  2.315e+09 decays
+  bone              378 mL  1.821e+08 decays
+  liver            1754 mL  2.691e+09 decays
+  lung             3665 mL  2.613e+09 decays
+  arm              6514 mL  5.478e+09 decays
+  2.265e+10 decays -> 112,527,644 trues in 66.7 s
+  23 frames reconstructed in 31 s
+  MBF normal 3.085 +/- 0.072 (true 3.0), defect 1.546 (true 1.5); old normal 3.122
+  TIMES s: sens 0.0  simulate 66.7  OSEM 22.9  fit+other 18.8  TOTAL 108.5
+=== real 0 R350_closed 200 ps 12:33:49
+[R350_closed rest r0] GPU NVIDIA GH200 144G HBM3e
+  sensitivity: cached GPU file, 0.0 s
+  blood_pool        109 mL  5.432e+08 decays
+  myocardium         92 mL  3.103e+08 decays
+  myo_defect          6 mL  1.925e+07 decays
+  soft_tissue     12930 mL  7.101e+09 decays
+  adipose         14202 mL  4.326e+09 decays
+  bone              378 mL  3.392e+08 decays
+  liver            1754 mL  5.587e+09 decays
+  lung             3665 mL  4.622e+09 decays
+  arm              6514 mL  3.578e+09 decays
+  2.643e+10 decays -> 213,030,962 trues in 131.9 s
+  23 frames reconstructed in 64 s
+  MBF normal 1.018 +/- 0.014 (true 1.0), defect 1.002 (true 1.0); old normal 1.014
+  TIMES s: sens 0.0  simulate 131.9  OSEM 49.6  fit+other 35.9  TOTAL 219.2
+[R350_closed stress r0] GPU NVIDIA GH200 144G HBM3e
+  sensitivity: cached GPU file, 0.0 s
+  blood_pool        109 mL  3.026e+08 decays
+  myocardium         92 mL  2.079e+08 decays
+  myo_defect          6 mL  1.161e+07 decays
+  soft_tissue     12930 mL  8.845e+09 decays
+  adipose         14202 mL  2.315e+09 decays
+  bone              378 mL  1.821e+08 decays
+  liver            1754 mL  2.691e+09 decays
+  lung             3665 mL  2.613e+09 decays
+  arm              6514 mL  5.478e+09 decays
+  2.265e+10 decays -> 235,618,000 trues in 128.7 s
+  23 frames reconstructed in 72 s
+  MBF normal 3.105 +/- 0.071 (true 3.0), defect 1.568 (true 1.5); old normal 3.122
+  TIMES s: sens 0.0  simulate 128.7  OSEM 55.1  fit+other 41.5  TOTAL 225.4
+=== real 1 R280_slot 200 ps 12:41:18
+[R280_slot rest r1] GPU NVIDIA GH200 144G HBM3e
+  sensitivity: cached GPU file, 0.0 s
+  blood_pool        109 mL  5.432e+08 decays
+  myocardium         92 mL  3.103e+08 decays
+  myo_defect          6 mL  1.925e+07 decays
+  soft_tissue     12930 mL  7.102e+09 decays
+  adipose         14202 mL  4.326e+09 decays
+  bone              378 mL  3.392e+08 decays
+  liver            1754 mL  5.587e+09 decays
+  lung             3665 mL  4.622e+09 decays
+  arm              6514 mL  3.578e+09 decays
+  2.643e+10 decays -> 137,092,317 trues in 85.7 s
+  23 frames reconstructed in 39 s
+  MBF normal 1.029 +/- 0.015 (true 1.0), defect 1.001 (true 1.0); old normal 1.014
+  TIMES s: sens 0.0  simulate 85.7  OSEM 29.8  fit+other 22.2  TOTAL 139.5
+[R280_slot stress r1] GPU NVIDIA GH200 144G HBM3e
+  sensitivity: cached GPU file, 0.0 s
+  blood_pool        109 mL  3.026e+08 decays
+  myocardium         92 mL  2.079e+08 decays
+  myo_defect          6 mL  1.160e+07 decays
+  soft_tissue     12930 mL  8.845e+09 decays
+  adipose         14202 mL  2.316e+09 decays
+  bone              378 mL  1.821e+08 decays
+  liver            1754 mL  2.691e+09 decays
+  lung             3665 mL  2.613e+09 decays
+  arm              6514 mL  5.478e+09 decays
+  2.265e+10 decays -> 112,527,186 trues in 66.3 s
+  23 frames reconstructed in 31 s
+  MBF normal 3.114 +/- 0.080 (true 3.0), defect 1.534 (true 1.5); old normal 3.122
+  TIMES s: sens 0.0  simulate 66.3  OSEM 22.7  fit+other 19.0  TOTAL 108.2
+=== real 1 R350_closed 200 ps 12:45:29
+[R350_closed rest r1] GPU NVIDIA GH200 144G HBM3e
+  sensitivity: cached GPU file, 0.0 s
+  blood_pool        109 mL  5.432e+08 decays
+  myocardium         92 mL  3.103e+08 decays
+  myo_defect          6 mL  1.925e+07 decays
+  soft_tissue     12930 mL  7.102e+09 decays
+  adipose         14202 mL  4.326e+09 decays
+  bone              378 mL  3.392e+08 decays
+  liver            1754 mL  5.587e+09 decays
+  lung             3665 mL  4.622e+09 decays
+  arm              6514 mL  3.578e+09 decays
+  2.643e+10 decays -> 213,036,970 trues in 132.5 s
+  23 frames reconstructed in 64 s
+  MBF normal 1.022 +/- 0.022 (true 1.0), defect 1.032 (true 1.0); old normal 1.014
+  TIMES s: sens 0.0  simulate 132.5  OSEM 49.5  fit+other 35.8  TOTAL 219.6
+[R350_closed stress r1] GPU NVIDIA GH200 144G HBM3e
+  sensitivity: cached GPU file, 0.0 s
+  blood_pool        109 mL  3.026e+08 decays
+  myocardium         92 mL  2.079e+08 decays
+  myo_defect          6 mL  1.160e+07 decays
+  soft_tissue     12930 mL  8.845e+09 decays
+  adipose         14202 mL  2.316e+09 decays
+  bone              378 mL  1.821e+08 decays
+  liver            1754 mL  2.691e+09 decays
+  lung             3665 mL  2.613e+09 decays
+  arm              6514 mL  5.478e+09 decays
+  2.265e+10 decays -> 235,620,603 trues in 128.7 s
+  23 frames reconstructed in 71 s
+  MBF normal 3.101 +/- 0.065 (true 3.0), defect 1.651 (true 1.5); old normal 3.122
+  TIMES s: sens 0.0  simulate 128.7  OSEM 54.8  fit+other 41.4  TOTAL 225.0
+Sat Nov 28 12:52:57 PM EST 2026
+ALL DONE

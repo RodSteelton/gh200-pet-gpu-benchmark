@@ -1,0 +1,16 @@
+id,claim,value,source,text_string,in_text
+F1,B200 paired SD ratio range (MBF),0.26 to 0.80,fs_paired.csv,0.26 to 0.80,yes
+F2,B200 paired mean difference range,-0.003 to +0.010,fs_paired.csv,-0.003 to +0.010,yes
+F3,A100 vs GH200 identical trues,120/120,fs_trues.csv,120 of 120,yes
+F4,"A100 vs GH200 largest MBF diff, defect",1.2e-06,fs_trues.csv,1.2e-6,yes
+F5,B200 vs GH200 identical trues,22/120,fs_trues.csv,22 of 120,yes
+F6,B200 largest trues difference,7,fs_trues.csv,up to 7 events,yes
+C1,"GPU minus CPU, percent range",-0.9% to +1.0%,gpu_vs_cpu.csv,-0.9% to +1.0%,yes
+C2,CIs excluding zero,1 of 24,gpu_vs_cpu.csv,One of the 24,yes
+C3,CI excluding zero: R350_closed 320 MFR normal,+0.030,gpu_vs_cpu.csv,+0.030,yes
+I1,"IMG largest GPU difference, whole volume",1.5e-5,img_agreement.csv,1.5e-5,yes
+I2,IMG Grace CPU difference,2.0e-7,img_agreement.csv,2.0e-7,yes
+I3,IMG n_emitted,2338414321,run logs,"2,338,414,321",yes
+D1,DROP1 stress normal SD,0.0062,drop1.csv,0.0062,yes
+D2,DROP1 stress normal SD over B200 SD,0.82,drop1.csv,0.82,yes
+S1,FS16 GH200 16-core total,174.5,fs16.csv,174.5,yes
